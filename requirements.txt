@@ -1,0 +1,49 @@
+# ============================================================
+# GPU散热材料逆向设计多智能体系统 — Python 依赖
+# 安装方式: pip install -r requirements.txt
+# Python >= 3.10
+# ============================================================
+
+# --- TIM LangGraph ---
+langgraph==0.6.11
+langgraph-checkpoint-sqlite==2.0.11
+langchain-core==0.3.86
+openai==2.29.0
+beautifulsoup4>=4.12,<5
+neo4j>=5.28,<7
+PyMuPDF>=1.24,<2
+lxml>=5,<7
+jsonschema>=4,<5
+
+# --- 材料学核心 ---
+pymatgen==2026.5.4             # 材料结构生成/解析/POSCAR IO
+ase==3.28.0                    # 原子模拟环境，可视化
+
+# --- 超算连接 ---
+paramiko==5.0.0                # SSH 远程命令执行 / SFTP 文件传输
+python-dotenv==1.2.2           # .env 环境变量管理
+PyYAML>=6.0                    # Slurm 配置文件解析
+
+# --- 终端美化 ---
+rich>=13.0.0                   # 彩色表格 / 进度条 / 状态面板
+
+# --- 数据处理与可视化 ---
+matplotlib==3.10.5             # 科学绑图
+pandas==3.0.3                  # 表格数据处理
+numpy==2.3.2                   # 数值计算 (pymatgen/ase 依赖)
+
+# ============================================================
+# retired dependencies (2026-07): do not install
+#   The generation→screening pipeline (MatterGen / CHGNet /
+#   MACE / SevenNet / phono3py / AutoGen orchestrator) has
+#   been retired. These packages are no longer required.
+# ============================================================
+# fairchem-core==2.20.0          # OMat24 / EquiformerV2 (MLIP screening, retired)
+# chgnet                         # CHGNet MLIP relax + stability (retired)
+# sevenn                         # SevenNet κ calculation (retired)
+# phono3py                       # phonon κ calculation (retired)
+# mattergen                      # MatterGen structure generation (retired)
+# torch (GPU)                    # deep learning backend (retired)
+# torch-geometric                # GNN backend (retired)
+# autogen-agentchat              # AutoGen multi-agent orchestrator (retired)
+# autogen-ext[openai]            # AutoGen OpenAI extension (retired)
